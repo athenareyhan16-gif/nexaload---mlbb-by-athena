@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Pemesanan - NexaLoad</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0b1120; color: #e2e8f0; }
+        
+        header { 
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(30, 27, 75, 0.8)), url('Layla Nexus Sea 11_11.jpeg'); 
+            background-size: cover; background-position: center 25%; min-height: 180px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-bottom: 2px solid #fbbf24; padding: 20px; text-align: center; 
+        }
+        header h1 { color: #fbbf24; font-size: 2rem; letter-spacing: 2px; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+        
+        nav { background-color: rgba(15, 23, 42, 0.9); border-bottom: 1px solid #1e293b; display: flex; justify-content: center; }
+        nav a { padding: 15px 25px; font-weight: 600; color: #94a3b8; text-decoration: none; }
+        nav a:hover, nav a.active { color: #fbbf24; background-color: #1e293b; border-bottom: 3px solid #fbbf24; }
+        
+        .container { max-width: 600px; margin: 40px auto; background-color: #0f172a; padding: 30px; border-radius: 8px; border: 1px solid #1e293b; }
+        
+        .step-title { display: flex; align-items: center; margin-bottom: 20px; margin-top: 25px; color: #e2e8f0; font-size: 1rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .step-title:first-of-type { margin-top: 0; }
+        .step-num { background-color: #fbbf24; color: #0f172a; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.85rem; font-weight: bold; }
+        
+        .form-group { margin-bottom: 20px; padding-left: 34px; }
+        label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: #94a3b8; font-weight: 600; }
+        
+        input, select { width: 100%; padding: 12px; background-color: #0b1120; border: 1px solid #1e293b; border-radius: 4px; color: #fff; font-size: 1rem; }
+        input:focus, select:focus { border-color: #fbbf24; outline: none; }
+        
+        /* TAMPILAN KOTAK INFORMASI PRODUK SESUAI DESIGN ASLI KAMU */
+        .product-summary-display { 
+            margin-left: 34px; margin-bottom: 20px; background-color: #0b1120; border: 1px dashed #fbbf24; 
+            border-radius: 4px; padding: 15px; display: flex; justify-content: space-between; align-items: center; 
+        }
+        .prod-name { font-weight: bold; color: #94a3b8; }
+        .prod-price { font-weight: bold; color: #fbbf24; font-size: 1.1rem; }
+        
+        .btn-checkout { width: 100%; padding: 14px; background-color: #fbbf24; color: #0f172a; font-weight: bold; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; text-transform: uppercase; margin-top: 20px; letter-spacing: 1px; }
+        .btn-checkout:hover { background-color: #f59e0b; }
+        
+        footer { background-color: #0f172a; border-top: 1px solid #1e293b; color: #64748b; text-align: center; padding: 20px; font-size: 0.85rem; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NEXALOAD MLBB</h1>
+    </header>
+    
+    <nav>
+        <a href="index.html">Katalog MLBB</a>
+        <a href="detail.html">Detail</a>
+        <a href="transaksi.html" class="active">Transaksi</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+
+    <div class="container">
+        <!-- FORM UTAMA YANG BISA DIINPUT -->
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+            
+            <!-- STEP 1: LENGKAPI DATA -->
+            <div class="step-title">
+                <div class="step-num">1</div> LENGKAPI DATA AKUN
+            </div>
+            <div class="form-group">
+                <label>User ID</label>
+                <input type="number" id="input-userid" placeholder="Masukkan User ID" required>
+            </div>
+            <div class="form-group">
+                <label>Zone ID</label>
+                <input type="number" id="input-zoneid" placeholder="Masukkan Zone ID" required>
+            </div>
+
+            <!-- STEP 2: ITEM YANG ANDA PILIH -->
+            <div class="step-title">
+                <div class="step-num">2</div> ITEM YANG ANDA PILIH
+            </div>
+            <div class="product-summary-display">
+                <span id="trans-product-name" class="prod-name">Belum memilih produk</span>
+                <span id="trans-product-price" class="prod-price">Silakan pilih di Katalog</span>
+            </div>
+
+            <!-- STEP 3: PEMBAYARAN & KONTAK -->
+            <div class="step-title">
+                <div class="step-num">3</div> PEMBAYARAN & KONTAK
+            </div>
+            <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <select id="input-payment" required>
+                    <option value="">-- Pilih Metode Pembayaran --</option>
+                    <option value="qris">QRIS (Konfirmasi Instan)</option>
+                    <option value="dana">DANA</option>
+                    <option value="ovo">OVO</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp (Untuk Invoice)</label>
+                <input type="text" id="input-whatsapp" placeholder="Contoh: 081234567xxx" required>
+            </div>
+
+            <button type="submit" class="btn-checkout">Beli Sekarang</button>
+        </form>
+    </div>
+
+    <footer>&copy; 2026 NexaLoad MLBB by Athena</footer>
+
+    <script>
+        window.onload = function() {
+            const dataProduk = {
+                "86": { nama: "86 Diamonds MLBB", harga: "Rp 20.500" },
+                "172": { nama: "172 Diamonds MLBB", harga: "Rp 41.000" },
+                "257": { nama: "257 Diamonds MLBB", harga: "Rp 61.500" },
+                "wdp": { nama: "Weekly Diamond Pass", harga: "Rp 28.500" },
+                "706": { nama: "706 Diamonds MLBB", harga: "Rp 165.000" },
+                "1050": { nama: "1050 Diamonds MLBB", harga: "Rp 245.000" },
+                "2195": { nama: "2195 Diamonds MLBB", harga: "Rp 510.000" },
+                "3688": { nama: "3688 Diamonds MLBB", harga: "Rp 850.000" },
+                "9288": { nama: "9288 Diamonds MLBB", harga: "Rp 2.100.000" }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            // Tangkap ID dari URL, lalu ganti text "Belum memilih produk" secara otomatis
+            if (productId && dataProduk[productId]) {
+                document.getElementById('trans-product-name').innerText = dataProduk[productId].nama;
+                document.getElementById('trans-product-price').innerText = dataProduk[productId].harga;
+                document.getElementById('trans-product-name').style.color = "#e2e8f0"; // Warnanya putih kembali jika terisi
+            }
+        }
+
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            alert("Pesanan Berhasil Dibuat! Terimakasih.");
+            window.location.href = "index.html"; 
+        }
+    </script>
+</body>
+</html>

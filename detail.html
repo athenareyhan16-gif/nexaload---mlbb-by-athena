@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Produk - NexaLoad MLBB</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0b1120; color: #e2e8f0; }
+        header { 
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(30, 27, 75, 0.8)), url('Layla Nexus Sea 11_11.jpeg'); 
+            background-size: cover; background-position: center 25%; min-height: 180px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-bottom: 2px solid #fbbf24; padding: 20px; text-align: center; 
+        }
+        header h1 { color: #fbbf24; font-size: 2rem; }
+        nav { background-color: rgba(15, 23, 42, 0.9); border-bottom: 1px solid #1e293b; display: flex; justify-content: center; }
+        nav a { padding: 15px 25px; font-weight: 600; color: #94a3b8; text-decoration: none; }
+        nav a:hover, nav a.active { color: #fbbf24; background-color: #1e293b; border-bottom: 3px solid #fbbf24; }
+        
+        .detail-wrapper { display: flex; max-width: 1000px; margin: 40px auto; padding: 20px; gap: 30px; flex-wrap: wrap; }
+        .product-image-box { flex: 1; min-width: 300px; background-color: rgba(15, 23, 42, 0.8); border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+        .product-image-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-info-box { flex: 1.5; min-width: 320px; background-color: rgba(15, 23, 42, 0.8); border: 1px solid #334155; border-radius: 8px; padding: 30px; }
+        .product-info-box h2 { color: #fbbf24; font-size: 1.8rem; margin-bottom: 5px; }
+        .price-tag { font-size: 1.5rem; color: #fff; font-weight: bold; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        .description h3 { color: #fbbf24; font-size: 1rem; margin-bottom: 10px; }
+        .description p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
+        .specs { list-style: none; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 30px; }
+        .specs li { margin-bottom: 8px; }
+        .specs li::before { content: "• "; color: #fbbf24; }
+
+        .btn-next { display: block; width: 100%; padding: 14px; background-color: #1e293b; color: #fbbf24; font-weight: bold; border: 2px solid #fbbf24; border-radius: 4px; text-align: center; text-transform: uppercase; transition: 0.3s; }
+        .btn-next:hover { background-color: #fbbf24; color: #0f172a; }
+        
+        footer { background-color: #0f172a; border-top: 1px solid #1e293b; color: #64748b; text-align: center; padding: 20px; font-size: 0.85rem; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <header><h1>NEXALOAD MLBB</h1></header>
+    <nav>
+        <a href="index.html">Katalog MLBB</a>
+        <a href="detail.html" class="active">Detail</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+    
+    <div class="detail-wrapper">
+        <div class="product-image-box"><img src="layla.jpeg" alt="MLBB Logo"></div>
+        <div class="product-info-box">
+            <!-- ID Judul dan Harga untuk diubah otomatis oleh JavaScript -->
+            <h2 id="product-title">Mobile Legends Diamonds</h2>
+            <div id="product-price" class="price-tag">Mencari harga...</div>
+            
+            <div class="description">
+                <h3>Deskripsi Produk</h3>
+                <p>Top Up Diamond Mobile Legends harga termurah, aman, dan legal 100% resmi Moonton. Layanan NexaLoad tersedia 24 jam nonstop untuk mendukung kebutuhan gaming kamu.</p>
+                <h3>Spesifikasi</h3>
+                <ul class="specs">
+                    <li>Proses: Otomatis (1-5 Menit)</li>
+                    <li>Status: Legal & Aman 100%</li>
+                    <li>Region: Global / Indonesia</li>
+                </ul>
+            </div>
+            
+            <a href="transaksi.html" id="btn-lanjut" class="btn-next">Lanjut ke Pembayaran</a>
+        </div>
+    </div>
+    <footer>&copy; 2026 NexaLoad MLBB by Athena</footer>
+
+    <script>
+        window.onload = function() {
+            // Data katalog produk (ID, Nama, Harga)
+            const dataProduk = {
+                "86": { nama: "86 Diamonds MLBB", harga: "Rp 20.500" },
+                "172": { nama: "172 Diamonds MLBB", harga: "Rp 41.000" },
+                "257": { nama: "257 Diamonds MLBB", harga: "Rp 61.500" },
+                "wdp": { nama: "Weekly Diamond Pass", harga: "Rp 28.500" },
+                "706": { nama: "706 Diamonds MLBB", harga: "Rp 165.000" },
+                "1050": { nama: "1050 Diamonds MLBB", harga: "Rp 245.000" },
+                "2195": { nama: "2195 Diamonds MLBB", harga: "Rp 510.000" },
+                "3688": { nama: "3688 Diamonds MLBB", harga: "Rp 850.000" },
+                "9288": { nama: "9288 Diamonds MLBB", harga: "Rp 2.100.000" }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            // Jika ada ID di URL dan ID-nya terdaftar di dataProduk
+            if (productId && dataProduk[productId]) {
+                document.getElementById('product-title').innerText = dataProduk[productId].nama;
+                document.getElementById('product-price').innerText = dataProduk[productId].harga;
+                // Oper kembali parameter ID ke halaman transaksi.html
+                document.getElementById('btn-lanjut').href = "transaksi.html?id=" + productId;
+            } else {
+                // Default jika user masuk ke halaman detail tanpa lewat katalog
+                document.getElementById('product-title').innerText = "Mobile Legends Diamonds";
+                document.getElementById('product-price').innerText = "Mulai dari Rp 20.500";
+            }
+        }
+    </script>
+</body>
+</html>
